@@ -290,6 +290,14 @@
       letter-spacing: 0.04em;
     }
 
+    .clock-date {
+      display: block;
+      margin-top: 10px;
+      color: #d1fae5;
+      font-size: 1rem;
+      text-transform: capitalize;
+    }
+
     @media (max-width: 540px) {
       body {
         padding: 22px 12px;
@@ -558,6 +566,14 @@
       let timerId = null
 
       const formattedTime = computed(() => currentTime.value.toLocaleTimeString('ru-RU'))
+      const formattedDate = computed(() =>
+        currentTime.value.toLocaleDateString('ru-RU', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        })
+      )
       const greeting = computed(() => {
         const hour = currentTime.value.getHours()
 
@@ -583,7 +599,7 @@
         window.clearInterval(timerId)
       })
 
-      return { formattedTime, greeting }
+      return { formattedTime, formattedDate, greeting }
     },
     template: `
       <section>
@@ -591,8 +607,8 @@
         <div class="clock" aria-live="polite">
           <strong>{{ greeting }}</strong>
           <time class="clock-time">{{ formattedTime }}</time>
+          <time class="clock-date">{{ formattedDate }}</time>
         </div>
-        <p class="hint">Откройте консоль браузера: watch сообщает о каждом обновлении времени.</p>
       </section>
     `
   })
