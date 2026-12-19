@@ -23,7 +23,7 @@ const settings = deepFreeze({
   project: 'TypeScript Lab',
   owner: {
     name: 'Антон',
-    contacts: { city: 'Новосибирск' }
+    contacts: { city: 'Кемерово' }
   },
   tasks: [
     { id: 1, title: 'Типы', completed: true },
